@@ -1,0 +1,248 @@
+{
+  "_comment": "Fictional demo data. Prices are made up and do not describe any real store. Histories are generated from the 'history' parameters so the file stays small.",
+  "candidates": [
+    {
+      "id": "laptop-1",
+      "title": "Samsung Galaxy Book6 Pro 16 Laptop 32GB 1TB",
+      "category": "laptop",
+      "price": 1890000,
+      "url": "https://example.com/p/galaxy-book6-pro-16",
+      "history": {
+        "base": 2450000,
+        "noise": 0.012,
+        "trend": -0.04,
+        "seed": 7,
+        "dips": [
+          [
+            34,
+            0.96
+          ]
+        ]
+      },
+      "live_offers": [
+        {
+          "seller": "Samsung Official Store",
+          "price": 1890000,
+          "official": true,
+          "self": true
+        },
+        {
+          "seller": "11st",
+          "price": 1939000
+        },
+        {
+          "seller": "Lotte ON",
+          "price": 1975000
+        },
+        {
+          "seller": "SSG",
+          "price": 1990000
+        }
+      ],
+      "elsewhere": [
+        {
+          "seller": "Lotte ON",
+          "price": 1975000,
+          "title": "Galaxy Book6 Pro 16 32GB 1TB"
+        }
+      ],
+      "market_price": 2250000
+    },
+    {
+      "id": "cpu-1",
+      "title": "AMD Ryzen 7 9800X3D Desktop Processor",
+      "category": "pc_parts",
+      "price": 489000,
+      "url": "https://example.com/p/ryzen-7-9800x3d",
+      "history": {
+        "base": 629000,
+        "noise": 0.018,
+        "trend": -0.03,
+        "seed": 11,
+        "dips": [
+          [
+            61,
+            0.95
+          ]
+        ]
+      },
+      "live_offers": [
+        {
+          "seller": "11st",
+          "price": 489000,
+          "self": true
+        },
+        {
+          "seller": "Coupang",
+          "price": 495000
+        },
+        {
+          "seller": "Gmarket",
+          "price": 519000
+        }
+      ],
+      "elsewhere": [
+        {
+          "seller": "Coupang",
+          "price": 495000,
+          "title": "AMD Ryzen 7 9800X3D"
+        }
+      ],
+      "market_price": 600000
+    },
+    {
+      "id": "laptop-2",
+      "title": "LG gram Pro 16 Laptop 32GB 1TB",
+      "category": "laptop",
+      "price": 1632000,
+      "url": "https://example.com/p/gram-pro-16",
+      "history": {
+        "base": 2480000,
+        "noise": 0.01,
+        "trend": -0.02,
+        "seed": 3
+      },
+      "live_offers": [
+        {
+          "seller": "Gmarket",
+          "price": 1632000,
+          "self": true
+        },
+        {
+          "seller": "Auction",
+          "price": 1632000
+        },
+        {
+          "seller": "11st",
+          "price": 2410000
+        },
+        {
+          "seller": "Lotte ON",
+          "price": 2430000
+        },
+        {
+          "seller": "SSG",
+          "price": 2449000
+        },
+        {
+          "seller": "Coupang",
+          "price": 2459000
+        }
+      ],
+      "elsewhere": [
+        {
+          "seller": "11st",
+          "price": 2410000,
+          "title": "LG gram Pro 16 32GB 1TB"
+        }
+      ]
+    },
+    {
+      "id": "headphones-1",
+      "title": "Apple AirPods Max 2 USB-C",
+      "category": "digital",
+      "price": 489000,
+      "url": "https://example.com/p/airpods-max-2",
+      "history": {
+        "base": 769000,
+        "noise": 0.01,
+        "trend": -0.01,
+        "seed": 5
+      },
+      "live_offers": [
+        {
+          "seller": "Coupang",
+          "price": 739000
+        },
+        {
+          "seller": "11st",
+          "price": 745000
+        },
+        {
+          "seller": "Apple Store",
+          "price": 769000,
+          "official": true
+        }
+      ]
+    },
+    {
+      "id": "tablet-1",
+      "title": "Apple iPad Air 13 M4 256GB Wi-Fi",
+      "category": "digital",
+      "price": 899000,
+      "url": "https://example.com/p/ipad-air-13",
+      "history": {
+        "base": 1249000,
+        "noise": 0.01,
+        "trend": -0.02,
+        "seed": 9
+      },
+      "elsewhere": [
+        {
+          "seller": "Coupang",
+          "price": 869000,
+          "title": "iPad Air 13-inch M4 256GB Wi-Fi Space Gray"
+        }
+      ]
+    },
+    {
+      "id": "diapers-1",
+      "title": "Huggies Little Movers Diapers Size 4, 60 ct x 3",
+      "category": "consumable",
+      "price": 59700,
+      "url": "https://example.com/p/little-movers-4",
+      "history": {
+        "base": 70900,
+        "noise": 0.02,
+        "trend": 0.0,
+        "seed": 13
+      },
+      "unit_low": 340,
+      "live_offers": [
+        {
+          "seller": "Coupang",
+          "price": 59700,
+          "self": true
+        },
+        {
+          "seller": "Gmarket",
+          "price": 66900
+        }
+      ]
+    },
+    {
+      "id": "diapers-2",
+      "title": "Pampers Baby-Dry Diapers Size 4, 26 ct",
+      "category": "consumable",
+      "price": 10900,
+      "url": "https://example.com/p/baby-dry-4",
+      "store_says": "31% off (was ₩15,900)"
+    },
+    {
+      "id": "tablet-2",
+      "title": "[Refurbished] Samsung Galaxy Tab S11 256GB",
+      "category": "digital",
+      "price": 690000,
+      "url": "https://example.com/p/tab-s11-refurb",
+      "history": {
+        "base": 1099000,
+        "noise": 0.01,
+        "trend": 0.0,
+        "seed": 17
+      }
+    },
+    {
+      "id": "vacuum-1",
+      "title": "Dyson V15 Detect Cordless Vacuum",
+      "category": "appliance",
+      "price": 849000,
+      "url": "https://example.com/p/v15-detect",
+      "history": {
+        "base": 899000,
+        "noise": 0.015,
+        "trend": 0.0,
+        "seed": 19
+      }
+    }
+  ]
+}
