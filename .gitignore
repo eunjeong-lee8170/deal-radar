@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# local config and data
+config.toml
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+backup/
+demo_out/
+
+# logs
+*.log
+*.log.*
+log.txt*
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
