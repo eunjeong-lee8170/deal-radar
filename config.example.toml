@@ -1,0 +1,87 @@
+# deal-radar configuration example.
+# Copy to config.toml and edit. Secrets (bot token, API keys) do NOT go here - use .env.
+
+[general]
+lang = "en"                 # "en" or "ko" (alert text, card labels, chart labels)
+# Currency is for display. Listing prices are kept in whole units ($59.99 -> $60);
+# per-unit prices and the labels on cards keep cents for USD/EUR.
+currency = "KRW"            # KRW, USD, EUR or JPY
+interval_minutes = 10       # how often sources are checked
+health_time = "22:00"       # daily status message (local time)
+realert_drop = 0.05         # alert the same item again only after a further 5% drop
+db_path = "dealradar.db"
+send_chart = true           # send the 90-day price chart after each alert card
+
+[rules]
+general_min_usual = 50000       # ignore cheap items
+general_min_discount = 0.50     # everyday products: at least 50% below the 90-day average
+premium_min_usual = 100000
+premium_min_discount = 0.25     # flagship brands rarely drop 25%
+laptop_min_discount = 0.20
+laptop_record_low_discount = 0.15   # ...or 15% when it is also a new 90-day low
+pc_min_discount = 0.15
+pc_record_low_discount = 0.10
+# exclude_words = ["refurbished", "used", "open box", ...]   # defaults cover EN + KO words
+
+# Consumables are judged by price per unit, never by bundle total.
+# reference_unit_price = what one unit usually costs you; min_discount = how much cheaper to alert.
+[[rules.consumables]]
+name = "Diapers (size 4)"
+keywords = ["diapers", "size 4"]
+reference_unit_price = 395
+min_discount = 0.07
+
+[[rules.consumables]]
+name = "Laundry pods"
+keywords = ["laundry", "pods"]
+reference_unit_price = 310
+min_discount = 0.15
+
+[suspect]
+# "Bait" listings: one unknown seller far below every other store, often asking you to call
+# or pay by bank transfer. Checked only for these categories.
+categories = ["digital", "laptop", "pc_parts", "appliance"]
+price_ratio = 0.70          # >30% below the median of the next sellers ...
+near_ratio = 1.05           # ... and no independent seller within 5% of that price
+trusted_sellers = ["official", "Apple Store", "Samsung"]
+# Marketplaces that share one seller pool count as the same seller.
+seller_groups = { "Gmarket" = "ESM", "Auction" = "ESM" }
+
+[resale]
+categories = ["digital", "laptop", "pc_parts"]   # only these are checked for resale profit
+fee = 0.06                  # marketplace fee
+shipping = 4000
+packing = 1500
+min_profit = 50000          # skip deals that would not pay for the trouble
+ratios = { premium = 0.92, laptop = 0.85, pc_parts = 0.85, default = 0.70 }
+
+[verify]
+enabled = true              # runs only if an API key is set in .env
+provider = "gemini"         # "gemini" or "openai" (any OpenAI-compatible API, e.g. xAI Grok)
+model = "gemini-flash-lite-latest"
+daily_cap = 200
+
+[http]
+user_agent = "deal-radar/0.1 (+https://github.com/eunjeong-lee8170/deal-radar)"
+min_interval_seconds = 2.0  # at most one request per host every 2 s
+timeout = 20
+max_backoff_minutes = 360   # a refusing site is paused 15 min, doubling up to 6 h - never bypassed
+
+# Public RSS deal feeds. Use only feeds whose terms allow automated reading,
+# and respect robots.txt. The URL below is a placeholder.
+[[sources.rss]]
+name = "example-deals"
+url = "https://example.com/deals/rss.xml"
+category_hints = { "laptop" = "laptop", "notebook" = "laptop", "ssd" = "pc_parts", "rtx" = "pc_parts", "iphone" = "digital", "vacuum" = "appliance" }
+
+# Watchlist: products you care about and the price you consider "usual".
+# RSS posts carry no price history, so they are compared with these prices.
+[[watchlist]]
+name = "Samsung Galaxy Book6 Pro 16 32GB 1TB"
+usual_price = 2450000
+category = "laptop"
+
+[[watchlist]]
+name = "AMD Ryzen 7 9800X3D"
+usual_price = 629000
+category = "pc_parts"
